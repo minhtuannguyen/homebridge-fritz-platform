@@ -615,8 +615,12 @@ class Handler {
             accessory.context.config.ain = device.ain;
 
             if (device.online) {
-              if (device.switch) {
-                state = device.switch.state ? true : false;
+              // Some devices (e.g. third-party Zigbee plugs) only expose <simpleonoff>,
+              // which @seydx/fritzbox maps to "light" instead of "switch".
+              const onOff = device.switch || device.light;
+
+              if (onOff) {
+                state = onOff.state ? true : false;
 
                 if (accessory.context.config.energy) {
                   if (device.powermeter) {
@@ -1545,10 +1549,15 @@ class Handler {
               accessory.context.config.ain = device.ain;
             }
 
+            // Devices without <switch> but with <simpleonoff> must be switched via setsimpleonoff
+            const useSimpleOnOff = Boolean(device && !device.switch && device.light);
+
             let cmd = {
               ain: accessory.context.config.ain,
               sid: sid,
-              switchcmd: state ? 'setswitchon' : 'setswitchoff',
+              ...(useSimpleOnOff
+                ? { switchcmd: 'setsimpleonoff', onoff: state ? 1 : 0 }
+                : { switchcmd: state ? 'setswitchon' : 'setswitchoff' }),
             };
 
             if (accessory.context.config.ain) {
