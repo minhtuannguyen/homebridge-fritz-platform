@@ -50,7 +50,9 @@ test('every source file is syntactically valid', () => {
 
 test('every required package is declared in dependencies', () => {
   const declared = new Set(Object.keys(pkg.dependencies || {}));
-  const missing = [...requiredPackages()].filter(([name]) => !declared.has(name)).map(([name, from]) => `${name} (${from[0]})`);
+  const missing = [...requiredPackages()]
+    .filter(([name]) => !declared.has(name))
+    .map(([name, from]) => `${name} (${from[0]})`);
   assert.deepStrictEqual(missing, []);
 });
 
