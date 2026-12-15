@@ -1,6 +1,6 @@
 'use strict';
 
-const moment = require('moment');
+const { unix } = require('../../../utils/time');
 const logger = require('../../../utils/logger');
 const Handler = require('../presence.handler');
 const GuestHandler = require('../presence_guest.handler');
@@ -71,7 +71,7 @@ class Accessory {
     let state = service.getCharacteristic(this.api.hap.Characteristic.MotionDetected).value;
 
     this.historyService.addEntry({
-      time: moment().unix(),
+      time: unix(),
       status: state ? 1 : 0,
     });
 

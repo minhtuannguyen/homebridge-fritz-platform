@@ -1,6 +1,6 @@
 'use strict';
 
-const moment = require('moment');
+const { unix } = require('../../utils/time');
 const logger = require('../../utils/logger');
 const { getPhonebook, getBlackbook, parseMessage } = require('./callmonitor.utils');
 const Callmonitor = require('../../lib/callmonitor');
@@ -56,8 +56,8 @@ class Handler {
         accessory.context.timesOpened = accessory.context.timesOpened || 0;
         accessory.context.timesOpened += 1;
 
-        let lastActivation = moment().unix() - historyService.getInitialTime();
-        let closeDuration = moment().unix() - historyService.getInitialTime();
+        let lastActivation = unix() - historyService.getInitialTime();
+        let closeDuration = unix() - historyService.getInitialTime();
 
         accessory
           .getService(this.api.hap.Service.ContactSensor)
@@ -74,7 +74,7 @@ class Handler {
           .getCharacteristic(this.api.hap.Characteristic.ClosedDuration)
           .updateValue(closeDuration);
       } else {
-        let openDuration = moment().unix() - historyService.getInitialTime();
+        let openDuration = unix() - historyService.getInitialTime();
 
         accessory
           .getService(this.api.hap.Service.ContactSensor)
@@ -82,7 +82,7 @@ class Handler {
           .updateValue(openDuration);
       }
 
-      historyService.addEntry({ time: moment().unix(), status: context.newValue ? 1 : 0 });
+      historyService.addEntry({ time: unix(), status: context.newValue ? 1 : 0 });
 
       if (!this.denyCall) {
         let dest;

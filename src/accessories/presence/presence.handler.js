@@ -1,6 +1,6 @@
 'use strict';
 
-const moment = require('moment');
+const { unix } = require('../../utils/time');
 const ping = require('ping');
 const logger = require('../../utils/logger');
 const { validIP } = require('../../utils/utils');
@@ -43,14 +43,14 @@ class Handler {
       subtype = subtype || accessory.context.config.subtype;
 
       if (historyService) {
-        const lastActivation = moment().unix() - historyService.getInitialTime();
+        const lastActivation = unix() - historyService.getInitialTime();
 
         accessory
           .getService(this.api.hap.Service.MotionSensor)
           .getCharacteristic(this.api.hap.Characteristic.LastActivation)
           .updateValue(lastActivation);
 
-        historyService.addEntry({ time: moment().unix(), status: context.newValue ? 1 : 0 });
+        historyService.addEntry({ time: unix(), status: context.newValue ? 1 : 0 });
       }
 
       if (!accessory.context.config.blockTelegram) {
@@ -149,10 +149,9 @@ class Handler {
               logger.debug('Taking the value of Ping. (DETECTED)', `${accessory.displayName} (${subtype})`);
             } else {
               if (accessory.context.lastSeen) {
-                let lastSeenMoment = moment(accessory.context.lastSeen);
-                let activeThreshold = moment().subtract(threshold, 'm');
+                let activeThreshold = Date.now() - threshold * 60 * 1000;
 
-                if (lastSeenMoment.isAfter(activeThreshold)) {
+                if (accessory.context.lastSeen > activeThreshold) {
                   newState = true;
                   accessory.context.lastSeen = false;
 

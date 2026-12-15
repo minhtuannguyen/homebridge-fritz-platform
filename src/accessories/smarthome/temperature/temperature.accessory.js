@@ -1,6 +1,6 @@
 'use strict';
 
-const moment = require('moment');
+const { unix } = require('../../../utils/time');
 const logger = require('../../../utils/logger');
 const Handler = require('../smarthome.handler');
 
@@ -96,7 +96,7 @@ class Accessory {
     let state = service.getCharacteristic(this.api.hap.Characteristic.CurrentTemperature).value;
 
     this.historyService.addEntry({
-      time: moment().unix(),
+      time: unix(),
       temp: state,
       humidity: 0,
       ppm: 0,
