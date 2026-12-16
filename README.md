@@ -12,7 +12,7 @@
 
 ## Info
 
-> Compatible with **Homebridge v1.6+** and **Homebridge v2**. Requires **Node.js 18.20+, 20.15+ or 22**.
+> Compatible with **Homebridge v1.6+** and **Homebridge v2**. Requires **Node.js 20.15+, 22 or 24**.
 
 ### Installing this fork
 

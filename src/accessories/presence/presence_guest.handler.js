@@ -1,6 +1,6 @@
 'use strict';
 
-const moment = require('moment');
+const { unix } = require('../../utils/time');
 const logger = require('../../utils/logger');
 const Telegram = require('../../lib/telegram');
 
@@ -42,14 +42,14 @@ class Handler {
       subtype = subtype || accessory.context.config.subtype;
 
       if (historyService) {
-        const lastActivation = moment().unix() - historyService.getInitialTime();
+        const lastActivation = unix() - historyService.getInitialTime();
 
         accessory
           .getService(this.api.hap.Service.MotionSensor)
           .getCharacteristic(this.api.hap.Characteristic.LastActivation)
           .updateValue(lastActivation);
 
-        historyService.addEntry({ time: moment().unix(), status: context.newValue ? 1 : 0 });
+        historyService.addEntry({ time: unix(), status: context.newValue ? 1 : 0 });
       }
 
       let dest = false;

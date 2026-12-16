@@ -1,6 +1,5 @@
 'use strict';
 
-const moment = require('moment');
 const logger = require('../../utils/logger');
 
 class Handler {
@@ -63,7 +62,7 @@ class Handler {
                     const oldTimestamp = accessory.context.lastpressedShort;
                     const newTimestamp = parseInt(device.button.short.lastpressedtimestamp) * 1000;
 
-                    if (moment(newTimestamp).isAfter(oldTimestamp)) {
+                    if (newTimestamp > oldTimestamp) {
                       logger.info('Clicked (short)', `${accessory.displayName} (${subtype})`);
                       accessory.context.lastpressedShort = newTimestamp;
 
@@ -82,7 +81,7 @@ class Handler {
                     const oldTimestamp = accessory.context.lastpressedLong;
                     const newTimestamp = parseInt(device.button.long.lastpressedtimestamp) * 1000;
 
-                    if (moment(newTimestamp).isAfter(oldTimestamp)) {
+                    if (newTimestamp > oldTimestamp) {
                       logger.info('Clicked (long)', `${accessory.displayName} (${subtype})`);
                       accessory.context.lastpressedLong = newTimestamp;
 
@@ -152,7 +151,7 @@ class Handler {
                     const oldTimestamp = accessory.context.lastpressedTopLeft;
                     const newTimestamp = parseInt(device.button.top_left.lastpressedtimestamp) * 1000;
 
-                    if (moment(newTimestamp).isAfter(oldTimestamp)) {
+                    if (newTimestamp > oldTimestamp) {
                       logger.info('Clicked (top left)', `${accessory.displayName} (${subtype})`);
                       accessory.context.lastpressedTopLeft = newTimestamp;
 
@@ -174,7 +173,7 @@ class Handler {
                     const oldTimestamp = accessory.context.lastpressedTopRight;
                     const newTimestamp = parseInt(device.button.top_right.lastpressedtimestamp) * 1000;
 
-                    if (moment(newTimestamp).isAfter(oldTimestamp)) {
+                    if (newTimestamp > oldTimestamp) {
                       logger.info('Clicked (top right)', `${accessory.displayName} (${subtype})`);
                       accessory.context.lastpressedTopRight = newTimestamp;
 
@@ -197,7 +196,7 @@ class Handler {
                     const oldTimestamp = accessory.context.lastpressedBottomLeft;
                     const newTimestamp = parseInt(device.button.bottom_left.lastpressedtimestamp) * 1000;
 
-                    if (moment(newTimestamp).isAfter(oldTimestamp)) {
+                    if (newTimestamp > oldTimestamp) {
                       logger.info('Clicked (bottom left)', `${accessory.displayName} (${subtype})`);
                       accessory.context.lastpressedBottomLeft = newTimestamp;
 
@@ -220,7 +219,7 @@ class Handler {
                     const oldTimestamp = accessory.context.lastpressedBottomRight;
                     const newTimestamp = parseInt(device.button.bottom_right.lastpressedtimestamp) * 1000;
 
-                    if (moment(newTimestamp).isAfter(oldTimestamp)) {
+                    if (newTimestamp > oldTimestamp) {
                       logger.info('Clicked (bottom right)', `${accessory.displayName} (${subtype})`);
                       accessory.context.lastpressedBottomRight = newTimestamp;
 

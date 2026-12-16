@@ -1,7 +1,7 @@
 'use strict';
 
 const { requestAHA } = require('@seydx/fritzbox/lib/request');
-const moment = require('moment');
+const { unix } = require('../../utils/time');
 const logger = require('../../utils/logger');
 const { colortemp2api, getValidColor } = require('./smarthome.utils');
 const Telegram = require('../../lib/telegram');
@@ -47,7 +47,7 @@ class Handler {
       switch (subtype) {
         case 'smarthome-switch-lightbulb': {
           if (historyService) {
-            historyService.addEntry({ time: moment().unix(), power: context.newValue });
+            historyService.addEntry({ time: unix(), power: context.newValue });
 
             if (accessory.context.config.startValue) {
               if (context.newValue >= accessory.context.config.startValue && !accessory.context.started) {
@@ -69,7 +69,7 @@ class Handler {
           break;
         case 'smarthome-switch': {
           if (historyService) {
-            historyService.addEntry({ time: moment().unix(), power: context.newValue });
+            historyService.addEntry({ time: unix(), power: context.newValue });
 
             if (accessory.context.config.startValue) {
               if (context.newValue >= accessory.context.config.startValue && !accessory.context.started) {
@@ -89,13 +89,13 @@ class Handler {
         }
         case 'smarthome-humidity': {
           if (historyService) {
-            historyService.addEntry({ time: moment().unix(), temp: 0, humidity: context.newValue, ppm: 0 });
+            historyService.addEntry({ time: unix(), temp: 0, humidity: context.newValue, ppm: 0 });
           }
           break;
         }
         case 'smarthome-temperature': {
           if (historyService) {
-            historyService.addEntry({ time: moment().unix(), temp: context.newValue, humidity: 0, ppm: 0 });
+            historyService.addEntry({ time: unix(), temp: context.newValue, humidity: 0, ppm: 0 });
           }
           break;
         }
@@ -105,8 +105,8 @@ class Handler {
               accessory.context.timesOpened = accessory.context.timesOpened || 0;
               accessory.context.timesOpened += 1;
 
-              let lastActivation = moment().unix() - historyService.getInitialTime();
-              let closeDuration = moment().unix() - historyService.getInitialTime();
+              let lastActivation = unix() - historyService.getInitialTime();
+              let closeDuration = unix() - historyService.getInitialTime();
 
               accessory
                 .getService(this.api.hap.Service.ContactSensor)
@@ -123,7 +123,7 @@ class Handler {
                 .getCharacteristic(this.api.hap.Characteristic.ClosedDuration)
                 .updateValue(closeDuration);
             } else {
-              let openDuration = moment().unix() - historyService.getInitialTime();
+              let openDuration = unix() - historyService.getInitialTime();
 
               accessory
                 .getService(this.api.hap.Service.ContactSensor)
@@ -131,7 +131,7 @@ class Handler {
                 .updateValue(openDuration);
             }
 
-            historyService.addEntry({ time: moment().unix(), status: context.newValue ? 1 : 0 });
+            historyService.addEntry({ time: unix(), status: context.newValue ? 1 : 0 });
           }
           break;
         }
@@ -141,8 +141,8 @@ class Handler {
               accessory.context.timesOpened = accessory.context.timesOpened || 0;
               accessory.context.timesOpened += 1;
 
-              let lastActivation = moment().unix() - historyService.getInitialTime();
-              let closeDuration = moment().unix() - historyService.getInitialTime();
+              let lastActivation = unix() - historyService.getInitialTime();
+              let closeDuration = unix() - historyService.getInitialTime();
 
               accessory
                 .getService(this.api.hap.Service.ContactSensor)
@@ -159,7 +159,7 @@ class Handler {
                 .getCharacteristic(this.api.hap.Characteristic.ClosedDuration)
                 .updateValue(closeDuration);
             } else {
-              let openDuration = moment().unix() - historyService.getInitialTime();
+              let openDuration = unix() - historyService.getInitialTime();
 
               accessory
                 .getService(this.api.hap.Service.ContactSensor)
@@ -167,7 +167,7 @@ class Handler {
                 .updateValue(openDuration);
             }
 
-            historyService.addEntry({ time: moment().unix(), status: context.newValue ? 1 : 0 });
+            historyService.addEntry({ time: unix(), status: context.newValue ? 1 : 0 });
           }
           break;
         }
@@ -193,7 +193,7 @@ class Handler {
                 : 0;
 
             historyService.addEntry({
-              time: moment().unix(),
+              time: unix(),
               currentTemp: currentTemp,
               setTemp: targetTemp,
               valvePosition: valvePos,
@@ -205,7 +205,7 @@ class Handler {
           break;
         case 'smarthome-smoke': {
           if (historyService) {
-            historyService.addEntry({ time: moment().unix(), status: context.newValue ? 1 : 0 });
+            historyService.addEntry({ time: unix(), status: context.newValue ? 1 : 0 });
           }
           break;
         }

@@ -1,7 +1,6 @@
 'use strict';
 
 const fs = require('fs-extra');
-const moment = require('moment');
 const { requestLUA, requestXml } = require('@seydx/fritzbox/lib/request');
 const logger = require('../../utils/logger');
 const Telegram = require('../../lib/telegram');
@@ -527,10 +526,10 @@ class Handler {
       case 'ringlock': {
         try {
           let phonesFormData = [];
-          let now = moment();
-          let hour = now.hour();
-          let minute = now.minute();
-          let endhour = now.add(12, 'h');
+          let now = new Date();
+          let hour = now.getHours();
+          let minute = now.getMinutes();
+          let endhour = (hour + 12) % 24;
           let endminute = '00';
 
           /*

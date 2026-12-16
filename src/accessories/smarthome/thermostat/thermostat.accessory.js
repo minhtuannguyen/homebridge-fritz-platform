@@ -1,6 +1,6 @@
 'use strict';
 
-const moment = require('moment');
+const { unix } = require('../../../utils/time');
 const logger = require('../../../utils/logger');
 const Handler = require('../smarthome.handler');
 
@@ -171,7 +171,7 @@ class Accessory {
         : 0;
 
     this.historyService.addEntry({
-      time: moment().unix(),
+      time: unix(),
       currentTemp: currentTemp,
       setTemp: targetTemp,
       valvePosition: valvePos,

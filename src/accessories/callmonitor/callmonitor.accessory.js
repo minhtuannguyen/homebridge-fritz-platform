@@ -1,6 +1,6 @@
 'use strict';
 
-const moment = require('moment');
+const { unix } = require('../../utils/time');
 const logger = require('../../utils/logger');
 const Handler = require('./callmonitor.handler');
 
@@ -105,7 +105,7 @@ class Accessory {
     let state = service.getCharacteristic(this.api.hap.Characteristic.ContactSensorState).value;
 
     this.historyService.addEntry({
-      time: moment().unix(),
+      time: unix(),
       status: state ? 1 : 0,
     });
 
